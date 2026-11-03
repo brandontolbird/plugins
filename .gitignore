@@ -4,3 +4,5 @@
 .sass-cache
 venv
 /*/*/work
+/devel/helloworld/src/nbproject/private/
+/sysutils/vep1400-hw/nbproject/private/

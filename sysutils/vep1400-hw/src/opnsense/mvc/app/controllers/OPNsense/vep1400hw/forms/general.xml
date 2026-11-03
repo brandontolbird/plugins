@@ -21,20 +21,20 @@
     </field>
     <field>
         <id>vep1400hw.led.red</id>
-        <label>LED Red intensity</label>
+        <label>LED Red brightness</label>
         <type>text</type>
-        <help>Set LED color - red channel intensity</help>
+        <help>Set LED color - red channel brightness</help>
     </field>
     <field>
         <id>vep1400hw.led.green</id>
-        <label>LED Green intensity</label>
+        <label>LED Green brightness</label>
         <type>text</type>
-        <help>Set LED color - green channel intensity</help>
+        <help>Set LED color - green channel brightness</help>
     </field>
     <field>
         <id>vep1400hw.led.blue</id>
-        <label>LED Blue intensity</label>
+        <label>LED Blue brightness</label>
         <type>text</type>
-        <help>Set LED color - blue channel intensity. NOTE: Some systems don't have a blue LED.</help>
+        <help>Set LED color - blue channel brightness. NOTE: Some systems don't have a blue LED.</help>
     </field>
 </form>
