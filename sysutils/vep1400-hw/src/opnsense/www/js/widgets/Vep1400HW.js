@@ -67,8 +67,12 @@ export default class Vep1400Hw extends BaseTableWidget {
             rows.push([[this.translations['boardid']], boardid]);
             let lower_nibble = boardid.substring(3);
             if (lower_nibble != '0' && lower_nibble != '1' ) {
-                rows.push([[this.translations['fan']] + ' 1', $('<span id="fan1">').prop('outerHTML')]);
-                rows.push([[this.translations['fan']] + ' 2', $('<span id="fan2">').prop('outerHTML')]);
+                if (lower_nibble != '8') {
+                    rows.push([[this.translations['fan']] + ' 1', $('<span id="fan1">').prop('outerHTML')]);
+                    rows.push([[this.translations['fan']] + ' 2', $('<span id="fan2">').prop('outerHTML')]);
+                } else {
+                    rows.push([[this.translations['fan']], $('<span id="fan1">').prop('outerHTML')]);
+                }
             }
             rows.push([[this.translations['temp']], $('<span id="temp">').prop('outerHTML')]);
     

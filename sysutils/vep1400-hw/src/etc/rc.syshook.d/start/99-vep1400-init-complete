@@ -22,6 +22,7 @@ if [ -z "$RED" ]; then
 fi
 
 if [ ! -z "$board_id" ]; then
+    /usr/local/opnsense/scripts/vep1400hw/vep1400_stop_blink_led.sh   
     # set front LED to green (or custom color if settings have been saved)
     # format is -c (red) -o 2 (green) (blue) (some models lack a blue led)
     smbmsg -f /dev/smb1 -s 0x40 -c $RED -o 2 $GREEN $BLUE

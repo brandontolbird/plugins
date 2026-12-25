@@ -11,6 +11,8 @@ ismt_dev=/dev/smb1
 board_id=$(smbmsg -f $ismt_dev -s 0x62 -c 0x00 -i 1 | cut -c 4-5)
 
 if [ ! -z $board_id ]; then
+    # Blink LED yellow
+    /usr/local/opnsense/scripts/vep1400hw/vep1400_blink_led.sh 255 255 0
 
     # Disable PIC Watch Dog
     smbmsg -f $ismt_dev -s 0x44 -c 0 -o 1 0
