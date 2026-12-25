@@ -1,6 +1,7 @@
 #!/bin/sh
 
-board_id=$(smbmsg -f /dev/smb1 -s 0x62 -c 0x00 -i 1 | cut -c 4-5)
+ismt_dev=/dev/smb1
+board_id=$(smbmsg -f $ismt_dev -s 0x62 -c 0x00 -i 1 | cut -c 4-5)
 conf_file=/usr/local/etc/vep1400/vep1400.conf
 
 if [ -f $conf_file ]; then 
@@ -25,7 +26,7 @@ if [ ! -z "$board_id" ]; then
     /usr/local/opnsense/scripts/vep1400hw/vep1400_stop_blink_led.sh   
     # set front LED to green (or custom color if settings have been saved)
     # format is -c (red) -o 2 (green) (blue) (some models lack a blue led)
-    smbmsg -f /dev/smb1 -s 0x40 -c $RED -o 2 $GREEN $BLUE
+    smbmsg -f $ismt_dev -s 0x40 -c $RED -o 2 $GREEN $BLUE
 
     if [ x"$board_id" != x"0" ] && [ x"$board_id" != x"1" ]; then
         # set fan speed. At address 36 is a TC654
